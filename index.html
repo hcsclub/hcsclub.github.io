@@ -6,6 +6,50 @@ description: 화천시니어클럽은 화천군 만60세 이상 어르신들에�
 og_image: hero-illustration.jpg
 ---
 
+{% assign latest_notice = site.notices | sort: 'date' | reverse | first %}
+{% if latest_notice %}
+<div class="notice-modal-overlay" id="homeNoticeModal">
+  <div class="notice-modal-box">
+    <button class="notice-modal-close" id="homeNoticeModalClose" aria-label="닫기">&times;</button>
+    <h2 class="notice-modal-title">{{ latest_notice.title }}</h2>
+    <p class="notice-modal-date">{{ latest_notice.date | date: "%Y.%m.%d" }}</p>
+    <div class="notice-modal-body">{{ latest_notice.content }}</div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.92rem;color:var(--ink-soft);cursor:pointer;">
+      <input type="checkbox" id="homeNoticeHideToday" style="width:16px;height:16px;">
+      오늘 하루 이 창 보지 않기
+    </label>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('homeNoticeModal');
+  if (!modal) return;
+
+  var noticeKey = 'hclub_notice_hide_{{ latest_notice.date | date: "%Y%m%d" }}_{{ latest_notice.title | slugify }}';
+  var today = new Date().toISOString().slice(0, 10);
+
+  if (localStorage.getItem(noticeKey) === today) {
+    return; // 오늘 이미 "그만보기"를 누른 공지라면 띄우지 않음
+  }
+
+  modal.classList.add('open');
+
+  function closeModal() {
+    modal.classList.remove('open');
+    var checkbox = document.getElementById('homeNoticeHideToday');
+    if (checkbox && checkbox.checked) {
+      localStorage.setItem(noticeKey, today);
+    }
+  }
+
+  document.getElementById('homeNoticeModalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+});
+</script>
+{% endif %}
+
   <section class="hero">
     <div class="wrap hero-flex">
       <div class="hero-photo">
@@ -159,4 +203,3 @@ og_image: hero-illustration.jpg
       </div>
     </div>
   </section>
-
