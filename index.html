@@ -9,9 +9,9 @@ og_image: hero-illustration.jpg
 {% assign latest_notice = site.notices | sort: 'date' | reverse | first %}
 {% if latest_notice %}
 <div class="notice-modal-overlay" id="homeNoticeModal">
-  <div class="notice-modal-box">
+  <div class="notice-modal-box" style="max-width:820px;">
     <button class="notice-modal-close" id="homeNoticeModalClose" aria-label="닫기">&times;</button>
-    <h2 class="notice-modal-title">{{ latest_notice.title }}</h2>
+    <h2 class="notice-modal-title" style="word-break:keep-all;">{{ latest_notice.title }}</h2>
     <p class="notice-modal-date">{{ latest_notice.date | date: "%Y.%m.%d" }}</p>
     <div class="notice-modal-body">{{ latest_notice.content }}</div>
     <label style="display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.92rem;color:var(--ink-soft);cursor:pointer;">
