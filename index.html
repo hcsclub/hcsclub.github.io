@@ -11,9 +11,7 @@ og_image: hero-illustration.jpg
 <div class="notice-modal-overlay" id="homeNoticeModal">
   <div class="notice-modal-box" style="max-width:820px;">
     <button class="notice-modal-close" id="homeNoticeModalClose" aria-label="닫기">&times;</button>
-    <h2 class="notice-modal-title" style="word-break:keep-all;">{{ latest_notice.title }}</h2>
-    <p class="notice-modal-date">{{ latest_notice.date | date: "%Y.%m.%d" }}</p>
-    <div class="notice-modal-body">{{ latest_notice.content }}</div>
+    <div class="notice-modal-body" style="margin-top:28px;">{{ latest_notice.content }}</div>
     <label style="display:flex;align-items:center;gap:8px;margin-top:18px;font-size:.92rem;color:var(--ink-soft);cursor:pointer;">
       <input type="checkbox" id="homeNoticeHideToday" style="width:16px;height:16px;">
       오늘 하루 이 창 보지 않기
